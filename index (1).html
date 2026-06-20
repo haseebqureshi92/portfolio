@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Haseeb — Artificial Intelligence Engineer</title>
+<meta name="description" content="Portfolio of Muhammad Haseeb, AI Engineer specializing in explainable machine learning, biosignal processing, and applied healthcare AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#10151B;
+    --ink-soft:#3C4450;
+    --paper:#ECEEEA;
+    --paper-2:#E1E4DD;
+    --paper-3:#D7DBD1;
+    --amber:#D98E3F;
+    --amber-soft:#E8B776;
+    --teal:#3F6F66;
+    --line: rgba(16,21,27,0.14);
+    --line-on-ink: rgba(236,238,234,0.18);
+    --max: 1080px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Source Serif 4', Georgia, serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Space Grotesk', sans-serif;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.02em;
+  }
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 28px;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    background:rgba(236,238,234,0.86);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:64px;
+  }
+  .brand{font-size:15px; font-weight:600;}
+  .brand .dot{color:var(--amber);}
+  .navlinks{display:flex; gap:28px; font-size:13px;}
+  .navlinks a{opacity:0.75; transition:opacity .2s, color .2s; position:relative;}
+  .navlinks a:hover{opacity:1; color:var(--teal);}
+  .nav-toggle{display:none; background:none; border:none; cursor:pointer; padding:6px;}
+  .nav-toggle span{display:block; width:22px; height:2px; background:var(--ink); margin:5px 0;}
+  @media (max-width:720px){
+    .navlinks{
+      position:absolute; top:64px; left:0; right:0;
+      background:var(--paper); flex-direction:column; gap:0;
+      border-bottom:1px solid var(--line);
+      max-height:0; overflow:hidden; transition:max-height .3s ease;
+    }
+    .navlinks.open{max-height:300px;}
+    .navlinks a{padding:14px 28px; border-top:1px solid var(--line); opacity:1;}
+    .nav-toggle{display:block;}
+  }
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    background:var(--ink);
+    color:var(--paper);
+    position:relative;
+    overflow:hidden;
+    padding:150px 0 0;
+  }
+  header.hero .wrap{position:relative; z-index:2;}
+  .eyebrow{
+    color:var(--amber-soft);
+    font-size:12.5px;
+    text-transform:uppercase;
+    margin-bottom:18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow .pulse{
+    width:8px; height:8px; border-radius:50%;
+    background:var(--amber);
+    box-shadow:0 0 0 0 rgba(217,142,63,0.6);
+    animation:pulse 2.4s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(217,142,63,0.55);}
+    70%{box-shadow:0 0 0 9px rgba(217,142,63,0);}
+    100%{box-shadow:0 0 0 0 rgba(217,142,63,0);}
+  }
+  header.hero h1{
+    font-size:clamp(40px, 7vw, 78px);
+    line-height:1.02;
+    font-weight:700;
+  }
+  header.hero .role{
+    font-family:'Source Serif 4', serif;
+    font-size:clamp(17px, 2vw, 21px);
+    max-width:620px;
+    color:rgba(236,238,234,0.82);
+    margin-top:22px;
+  }
+  .hero-cta{
+    margin-top:38px;
+    display:flex; flex-wrap:wrap; gap:14px;
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:12px 22px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    border-radius:2px;
+    transition:transform .18s ease, background .18s ease, color .18s ease;
+  }
+  .btn-primary{background:var(--amber); color:var(--ink);}
+  .btn-primary:hover{background:var(--amber-soft); transform:translateY(-2px);}
+  .btn-ghost{border:1px solid var(--line-on-ink); color:var(--paper);}
+  .btn-ghost:hover{border-color:var(--amber-soft); color:var(--amber-soft); transform:translateY(-2px);}
+
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1.3fr 0.85fr;
+    gap:48px;
+    align-items:end;
+  }
+  .hero-photo-frame{
+    position:relative;
+    width:100%;
+    max-width:230px;
+    margin-left:auto;
+    aspect-ratio:4/5;
+  }
+  .hero-photo-frame img{
+    width:100%; height:100%;
+    object-fit:cover;
+    display:block;
+    filter:saturate(0.9) contrast(1.06) brightness(0.98);
+  }
+  .hero-photo-frame .tint{
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(16,21,27,0) 55%, rgba(16,21,27,0.55) 100%),
+               linear-gradient(0deg, rgba(217,142,63,0.10), rgba(16,21,27,0.12));
+    pointer-events:none;
+  }
+  .bracket{
+    position:absolute; width:26px; height:26px;
+    border:2px solid var(--amber);
+  }
+  .bracket.tl{top:-10px; left:-10px; border-right:none; border-bottom:none;}
+  .bracket.tr{top:-10px; right:-10px; border-left:none; border-bottom:none;}
+  .bracket.bl{bottom:-10px; left:-10px; border-right:none; border-top:none;}
+  .bracket.br{bottom:-10px; right:-10px; border-left:none; border-top:none;}
+  .hero-photo-tag{
+    position:absolute; bottom:14px; left:14px;
+    font-size:10.5px; color:var(--paper);
+    letter-spacing:0.06em;
+  }
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr; gap:32px;}
+    .hero-photo-frame{max-width:170px; margin:0 auto;}
+  }
+
+  .trace-wrap{
+    margin-top:64px;
+    height:140px;
+    position:relative;
+  }
+  .trace-wrap svg{width:100%; height:100%; display:block;}
+  .trace-path{
+    fill:none; stroke:var(--amber); stroke-width:1.6;
+    stroke-dasharray:1400;
+    stroke-dashoffset:1400;
+    animation:draw 2.6s ease-out forwards;
+  }
+  .trace-grid line{stroke:var(--line-on-ink); stroke-width:1;}
+  @keyframes draw{ to{stroke-dashoffset:0;} }
+  .scan-label{
+    position:absolute; left:0; bottom:10px;
+    font-size:11px; color:rgba(236,238,234,0.45);
+  }
+  .scan-label.right{right:0; left:auto; text-align:right;}
+
+  section{padding:96px 0;}
+  .label{
+    font-size:12px; text-transform:uppercase; color:var(--teal);
+    margin-bottom:14px; display:flex; align-items:center; gap:10px;
+  }
+  .label::before{content:""; width:22px; height:1px; background:var(--teal);}
+  h2.section-title{font-size:clamp(26px, 3.4vw, 36px); font-weight:600; margin-bottom:34px;}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid; grid-template-columns:1.5fr 1fr; gap:60px;
+  }
+  .about-grid p{color:var(--ink-soft); font-size:17.5px;}
+  .about-aside{
+    border-left:1px solid var(--line); padding-left:28px;
+  }
+  .fact{margin-bottom:22px;}
+  .fact .k{font-size:11px; text-transform:uppercase; color:var(--teal); margin-bottom:4px;}
+  .fact .v{font-family:'IBM Plex Mono', monospace; font-size:14px;}
+  @media (max-width:760px){.about-grid{grid-template-columns:1fr; gap:36px;} .about-aside{border-left:none; border-top:1px solid var(--line); padding-left:0; padding-top:26px;}}
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:30px 50px;}
+  .skill-group .k{font-size:12px; text-transform:uppercase; color:var(--teal); margin-bottom:12px; font-weight:500;}
+  .chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px;
+    padding:6px 12px; border:1px solid var(--line); border-radius:2px;
+    background:var(--paper-2);
+  }
+  @media (max-width:680px){.skills-grid{grid-template-columns:1fr;}}
+
+  /* ---------- EXPERIENCE ---------- */
+  .timeline{position:relative; padding-left:36px; border-left:1px solid var(--line);}
+  .tl-item{position:relative; padding-bottom:36px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-dot{
+    position:absolute; left:-41px; top:4px;
+    width:10px; height:10px; border-radius:50%;
+    background:var(--paper); border:2px solid var(--amber);
+  }
+  .tl-date{font-size:12.5px; color:var(--teal); margin-bottom:6px;}
+  .tl-item h3{font-size:19px; margin-bottom:3px;}
+  .tl-org{font-size:14px; color:var(--ink-soft); margin-bottom:14px;}
+  .tl-item ul{margin:0; padding-left:18px; color:var(--ink-soft); font-size:15.5px;}
+  .tl-item li{margin-bottom:8px;}
+
+  /* ---------- PROJECTS ---------- */
+  .projects{display:grid; grid-template-columns:1fr 1fr; gap:28px;}
+  .pcard{
+    background:var(--paper-2); border:1px solid var(--line);
+    padding:30px; display:flex; flex-direction:column; gap:14px;
+  }
+  .pcard .pdate{font-size:12px; color:var(--teal);}
+  .pcard h3{font-size:21px;}
+  .pcard ul{margin:0; padding-left:18px; color:var(--ink-soft); font-size:15px;}
+  .pcard li{margin-bottom:8px;}
+  .ptags{display:flex; flex-wrap:wrap; gap:7px; margin-top:auto; padding-top:6px;}
+  .ptags .chip{font-size:11.5px; padding:4px 10px; background:var(--paper-3);}
+  .plink{font-size:13px; color:var(--ink); border-bottom:1px solid var(--amber); padding-bottom:2px; align-self:flex-start;}
+  .plink:hover{color:var(--teal); border-color:var(--teal);}
+  @media (max-width:780px){.projects{grid-template-columns:1fr;}}
+
+  /* ---------- EDUCATION ---------- */
+  .edu-item{
+    display:flex; justify-content:space-between; gap:24px;
+    padding:20px 0; border-top:1px solid var(--line);
+    flex-wrap:wrap;
+  }
+  .edu-item:last-child{border-bottom:1px solid var(--line);}
+  .edu-item h3{font-size:16.5px; margin-bottom:4px;}
+  .edu-item .school{color:var(--ink-soft); font-size:14.5px;}
+  .edu-item .date{font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--teal); white-space:nowrap;}
+
+  .lang-row{display:flex; gap:32px; margin-top:30px; flex-wrap:wrap;}
+  .lang-item .name{font-weight:600; font-family:'Space Grotesk', sans-serif; font-size:15px;}
+  .lang-item .level{font-size:12.5px; color:var(--ink-soft); font-family:'IBM Plex Mono', monospace;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--ink); color:var(--paper);
+    padding:80px 0 36px;
+  }
+  footer .label{color:var(--amber-soft);}
+  footer .label::before{background:var(--amber-soft);}
+  footer h2{font-size:clamp(28px,4vw,44px); margin-bottom:18px; max-width:600px;}
+  .contact-grid{
+    display:flex; gap:40px; flex-wrap:wrap; margin-top:40px;
+    border-top:1px solid var(--line-on-ink); padding-top:30px;
+  }
+  .contact-grid a, .contact-grid span{
+    font-family:'IBM Plex Mono', monospace; font-size:13.5px;
+    color:rgba(236,238,234,0.85);
+  }
+  .contact-grid a:hover{color:var(--amber-soft);}
+  .contact-grid .k{display:block; font-size:11px; color:var(--teal); text-transform:uppercase; margin-bottom:6px;}
+  .copyright{
+    margin-top:60px; font-size:12px; color:rgba(236,238,234,0.4);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">M. HASEEB<span class="dot">.</span></div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    <div class="navlinks mono" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow mono"><span class="pulse"></span> AVAILABLE FOR AI / ML ROLES — LAHORE, PK</div>
+        <h1>Muhammad<br>Haseeb</h1>
+        <p class="role">Artificial Intelligence Engineer turning behavioral, biometric, and biosignal data into <em>explainable</em>, deployable machine learning systems — from mental health monitoring to real-time prosthetic control.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="Muhammad_Haseeb_Final_Resume.pdf" download>↓ Download Résumé</a>
+          <a class="btn btn-ghost" href="mailto:Haseebqureshi650@gmail.com">Email Me</a>
+          <a class="btn btn-ghost" href="https://wa.me/923000509292" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-ghost" href="https://github.com/Haseebqureshi92" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/muhammad-haseeb-8a681b405/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <div class="hero-photo-frame">
+        <img src="profile.jpg" alt="Muhammad Haseeb">
+        <div class="tint"></div>
+        <span class="bracket tl"></span>
+        <span class="bracket tr"></span>
+        <span class="bracket bl"></span>
+        <span class="bracket br"></span>
+        <span class="hero-photo-tag mono">M. HASEEB — AI ENGINEER</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="trace-wrap">
+    <svg viewBox="0 0 1000 140" preserveAspectRatio="none">
+      <g class="trace-grid">
+        <line x1="0" y1="35" x2="1000" y2="35"></line>
+        <line x1="0" y1="70" x2="1000" y2="70"></line>
+        <line x1="0" y1="105" x2="1000" y2="105"></line>
+      </g>
+      <path class="trace-path" d="M0,70 L40,70 L55,30 L70,110 L85,20 L100,120 L115,70 L160,70 L175,55 L190,85 L205,70 L260,70 L280,15 L300,125 L320,40 L340,100 L360,70 L420,70 L440,60 L460,80 L480,70 L540,70 L560,25 L580,115 L600,35 L620,105 L640,70 L700,70 L715,50 L730,90 L745,70 L800,70 L820,18 L840,122 L860,38 L880,102 L900,70 L1000,70" />
+    </svg>
+    <div class="wrap" style="position:absolute; inset:0;">
+      <span class="scan-label mono">EMG / BEHAVIORAL SIGNAL · LIVE INFERENCE</span>
+      <span class="scan-label mono right">SHAP · LIME · EXPLAINABLE OUTPUT</span>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap reveal">
+    <div class="label mono">01 — ABOUT</div>
+    <h2 class="section-title">Engineering trust into intelligent systems.</h2>
+    <div class="about-grid">
+      <p>
+        I'm a results-driven AI Engineer with a Bachelor of Science in Artificial Intelligence and hands-on
+        industry experience across machine learning, deep learning, and software engineering. My work spans
+        supervised and unsupervised learning, NLP, computer vision, and reinforcement learning — but the thread
+        running through all of it is explainability: making sure the people relying on a model's output, whether
+        a clinician or a prosthetic user, can trust why it made that call.
+        <br><br>
+        I've shipped a mental health monitoring system that classifies psychological distress from behavioral and
+        biometric patterns, and a prosthetic limb prototype that turns real-time EMG signals into precise,
+        low-latency limb actuation. Both projects pair strong model performance with production-minded engineering:
+        clean, documented Python, structured testing, and Agile collaboration.
+      </p>
+      <aside class="about-aside">
+        <div class="fact">
+          <div class="k">Based in</div>
+          <div class="v">Lahore, Punjab, Pakistan</div>
+        </div>
+        <div class="fact">
+          <div class="k">Education</div>
+          <div class="v">BS, Artificial Intelligence — IUB, 2026</div>
+        </div>
+        <div class="fact">
+          <div class="k">Current Role</div>
+          <div class="v">Junior AI Developer, Software House</div>
+        </div>
+        <div class="fact">
+          <div class="k">Focus</div>
+          <div class="v">Explainable AI · Biosignals · NLP</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--paper-2);">
+  <div class="wrap reveal">
+    <div class="label mono">02 — SKILLS</div>
+    <h2 class="section-title">Technical toolkit</h2>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="k">Programming Languages</div>
+        <div class="chips">
+          <span class="chip">Python (Advanced)</span><span class="chip">Dart</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="k">AI / ML Frameworks</div>
+        <div class="chips">
+          <span class="chip">TensorFlow</span><span class="chip">PyTorch</span><span class="chip">Scikit-learn</span><span class="chip">Keras</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="k">AI &amp; ML Techniques</div>
+        <div class="chips">
+          <span class="chip">Supervised Learning</span><span class="chip">Unsupervised Learning</span><span class="chip">Reinforcement Learning</span><span class="chip">NLP</span><span class="chip">Computer Vision</span><span class="chip">Explainable AI (XAI)</span><span class="chip">Neural Networks</span><span class="chip">Feature Engineering</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="k">Data Science</div>
+        <div class="chips">
+          <span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Matplotlib</span><span class="chip">Seaborn</span><span class="chip">SHAP</span><span class="chip">LIME</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="k">App &amp; Web Dev</div>
+        <div class="chips">
+          <span class="chip">Flutter</span><span class="chip">Web Control Systems</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="k">Tools &amp; Platforms</div>
+        <div class="chips">
+          <span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Jupyter</span><span class="chip">Google Colab</span><span class="chip">VS Code</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap reveal">
+    <div class="label mono">03 — EXPERIENCE</div>
+    <h2 class="section-title">Where I've worked</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date mono">2025 — 2026</div>
+        <h3>Junior Artificial Intelligence Developer</h3>
+        <div class="tl-org">Private Software House · Bahawalpur, Pakistan</div>
+        <ul>
+          <li>Architected and maintained AI-driven software features under senior developer guidance, ensuring adherence to coding standards and delivery timelines.</li>
+          <li>Integrated machine learning models (classification, regression) into production pipelines, enabling automated and intelligent application features.</li>
+          <li>Diagnosed and resolved critical software bugs through structured debugging, reducing system failure rates and improving stability.</li>
+          <li>Authored clean, modular, well-documented Python code and participated in code reviews for long-term maintainability.</li>
+          <li>Collaborated cross-functionally with developers, QA engineers, and project managers in Agile sprints to deliver features on schedule.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" style="background:var(--paper-2);">
+  <div class="wrap reveal">
+    <div class="label mono">04 — PROJECTS</div>
+    <h2 class="section-title">Selected work</h2>
+    <div class="projects">
+      <div class="pcard">
+        <div class="pdate mono">2025 — 2026 · FINAL-YEAR CAPSTONE</div>
+        <h3>Mental Health Monitoring Application</h3>
+        <ul>
+          <li>Engineered an AI-powered system to detect early psychological distress from behavioral and biometric data patterns.</li>
+          <li>Applied Random Forest and SVM classifiers, achieving measurable improvements in detection accuracy.</li>
+          <li>Implemented SHAP and LIME for model transparency and clinical trustworthiness.</li>
+          <li>Built interactive Matplotlib/Seaborn dashboards to communicate insights to medical professionals.</li>
+          <li>Published full open-source code on GitHub for research reproducibility.</li>
+        </ul>
+        <div class="ptags">
+          <span class="chip">Python</span><span class="chip">Random Forest</span><span class="chip">SVM</span><span class="chip">SHAP / LIME</span>
+        </div>
+        <a class="plink" href="https://github.com/Haseebqureshi92/FYP" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+      <div class="pcard">
+        <div class="pdate mono">2024 — 2025</div>
+        <h3>AI-Powered Prosthetic Limb &amp; Web Control System</h3>
+        <ul>
+          <li>Designed an AI-driven prosthetic limb prototype with real-time EMG signal processing and a neural network inference engine.</li>
+          <li>Trained deep learning models to classify user intent and map it to low-latency, precise limb actuation.</li>
+          <li>Built a web-based control and monitoring interface for remote calibration and performance logging.</li>
+          <li>Bridged computational intelligence with biomedical engineering for assistive healthcare.</li>
+        </ul>
+        <div class="ptags">
+          <span class="chip">EMG Processing</span><span class="chip">Neural Networks</span><span class="chip">Embedded Systems</span><span class="chip">Web Dev</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap reveal">
+    <div class="label mono">05 — EDUCATION</div>
+    <h2 class="section-title">Academic background</h2>
+    <div class="edu-list">
+      <div class="edu-item">
+        <div>
+          <h3>Bachelor of Science in Artificial Intelligence</h3>
+          <div class="school">The Islamia University of Bahawalpur, Pakistan</div>
+        </div>
+        <div class="date">MAR 2022 — JAN 2026</div>
+      </div>
+      <div class="edu-item">
+        <div>
+          <h3>FSc Pre-Engineering</h3>
+          <div class="school">Punjab Group of Colleges, Jalalpur Pirwala</div>
+        </div>
+        <div class="date">2019 — 2021</div>
+      </div>
+      <div class="edu-item">
+        <div>
+          <h3>Matriculation — Science</h3>
+          <div class="school">Ahmad Public School, Jalalpur Pirwala</div>
+        </div>
+        <div class="date">2017 — 2019</div>
+      </div>
+    </div>
+
+    <div class="lang-row">
+      <div class="lang-item"><div class="name">English</div><div class="level">Professional Working Proficiency</div></div>
+      <div class="lang-item"><div class="name">Urdu</div><div class="level">Native</div></div>
+      <div class="lang-item"><div class="name">Punjabi</div><div class="level">Native</div></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="label mono">06 — CONTACT</div>
+    <h2>Open to AI/ML engineering roles and collaborative research.</h2>
+    <a class="btn btn-primary" href="mailto:Haseebqureshi650@gmail.com" style="display:inline-flex;">Get in touch →</a>
+
+    <div class="contact-grid">
+      <div><span class="k">Email</span><a href="mailto:Haseebqureshi650@gmail.com">Haseebqureshi650@gmail.com</a></div>
+      <div><span class="k">Phone</span><span>+92-300-0509292</span></div>
+      <div><span class="k">WhatsApp</span><a href="https://wa.me/923000509292" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+      <div><span class="k">Location</span><span>Lahore, Punjab, Pakistan</span></div>
+      <div><span class="k">GitHub</span><a href="https://github.com/Haseebqureshi92" target="_blank" rel="noopener">github.com/Haseebqureshi92</a></div>
+      <div><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/muhammad-haseeb-8a681b405/" target="_blank" rel="noopener">in/muhammad-haseeb</a></div>
+    </div>
+
+    <div class="copyright mono">
+      <span>© 2026 Muhammad Haseeb</span>
+      <span>Built with explainability in mind.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // mobile nav toggle
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  // scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
